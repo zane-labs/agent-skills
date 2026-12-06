@@ -65,14 +65,28 @@ Pricing: each image costs 1 credit (standard, 2K), 2 credits (standard 4K or max
 
 ## unraster
 
-Rebuilds a flat image (PNG, JPEG or WebP, up to 25 MiB) as an editable PPTX with real text boxes and shapes, or as an SVG.
+Split multi-page slide PDFs locally (zero upload, zero API key) and rebuild flat slide images, NotebookLM exports, charts, and diagrams (PNG, JPEG, or WebP up to 25 MiB; PDFs up to 20 MiB) as native editable `.pptx` with real text boxes and vector shapes, or `.svg`.
+
+Included skills (`plugins/unraster/skills/`):
+
+1. **`notebooklm-to-pptx`** (`skills/notebooklm-to-pptx/`): splits PDFs locally into crisp PNG slides + `manifest.json` + optional offline `gallery.html` (`split-slides.mjs`), then exports single slides or merged decks (`unraster.mjs`).
+2. **`slide-image-to-editable-pptx`** (`skills/slide-image-to-editable-pptx/`): preflights and normalizes local images (`prep-image.mjs`) and converts them into `.pptx` or `.svg` (`unraster.mjs`).
+3. **`image-to-pptx`** (`skills/image-to-pptx/`): original image & Batches API workflow.
+
+Install individual skills via `skills.sh`:
+
+```bash
+npx skills add zane-labs/agent-skills --skill notebooklm-to-pptx
+npx skills add zane-labs/agent-skills --skill slide-image-to-editable-pptx
+```
 
 How it connects:
 
-1. **MCP server**: the plugin adds the remote Unraster MCP server `https://unraster.ai/mcp` and sends `UNRASTER_API_KEY` as a Bearer token. Tools: `quote_conversion`, `convert_image`, `get_conversion`.
-2. **Script** (best for local files): `scripts/unraster.mjs` (Node.js 18+, no dependencies) uploads the local file with `UNRASTER_API_KEY`, waits for the result (PPTX can take about 2 minutes) and saves it next to the source image.
+1. **Remote MCP server**: the plugin adds `https://unraster.ai/mcp` and sends `UNRASTER_API_KEY` as a Bearer token. Tools: `quote_conversion`, `convert_image`, `get_conversion`.
+2. **Local stdio MCP server** (`@unraster/mcp-server`, once published on npm): supports local `file_path` uploads up to 25 MiB, zero-key `split_pdf_slides`, and `/v1/decks` PDF deck export.
+3. **Scripts**: `split-slides.mjs`, `prep-image.mjs`, and `unraster.mjs` (Node.js 18+, zero dependencies). Save your key once with `node plugins/unraster/skills/notebooklm-to-pptx/scripts/unraster.mjs auth set` (`0600` in `~/.config/unraster/credentials.json`).
 
-Pricing: the first PowerPoint conversion on a new API account is free. After that, SVG costs 1 credit and PPTX 2 credits. Outputs that cannot be produced are not charged. See the [API docs](https://unraster.ai/docs/api).
+Pricing: the first single-image PowerPoint conversion on a Google-signed-in API account is free. After that, SVG costs 1 credit and PPTX 2 credits per delivered file. Outputs that cannot be produced are never charged. See the [API docs](https://unraster.ai/docs/api).
 
 ## Privacy
 
@@ -92,6 +106,12 @@ plugins/conceptviz/
 plugins/unraster/
   .claude-plugin/plugin.json
   .mcp.json                            remote Unraster MCP server
+  skills/notebooklm-to-pptx/SKILL.md
+  skills/notebooklm-to-pptx/scripts/split-slides.mjs
+  skills/notebooklm-to-pptx/scripts/unraster.mjs
+  skills/slide-image-to-editable-pptx/SKILL.md
+  skills/slide-image-to-editable-pptx/scripts/prep-image.mjs
+  skills/slide-image-to-editable-pptx/scripts/unraster.mjs
   skills/image-to-pptx/SKILL.md
   skills/image-to-pptx/scripts/unraster.mjs
 ```

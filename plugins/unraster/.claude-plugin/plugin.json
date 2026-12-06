@@ -1,19 +1,21 @@
 {
   "name": "unraster",
-  "version": "0.2.0",
-  "description": "Turn screenshots, infographics, charts and slide images into editable PowerPoint (PPTX) or SVG files with Unraster.",
+  "version": "0.3.0",
+  "description": "Split NotebookLM slide PDFs locally and convert slide images, infographics, charts, and PDFs into editable PowerPoint (PPTX) or SVG files with Unraster.",
   "author": {
     "name": "Zane"
   },
   "homepage": "https://unraster.ai/docs/agents",
   "license": "MIT",
+  "skills": "./skills/",
   "keywords": [
     "pptx",
     "powerpoint",
+    "notebooklm",
     "svg",
+    "slides",
     "vectorize",
-    "infographic",
-    "slides"
+    "infographic"
   ],
   "icon": "./assets/icon.png",
   "privacyPolicyUrl": "https://unraster.ai/privacy"
